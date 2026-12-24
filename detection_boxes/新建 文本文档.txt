@@ -1,0 +1,9 @@
+0. 使用get_category_embed_from_t5得到embeded category
+1. 使用mmdetection得到results.pkl
+2. 执行generate_results_topn得到results_topn.pkl (boxes)
+3. 执行generate_qa_id_to_boxes得到 qa和boxes的对应关系
+4. 执行extract boxes for each image得到image和boxes的对应关系（每个image的真实QAD对应的boxes）
+5. 根据n生成可能的组合
+6. 执行rank_boxes得到results_topn.pkl中每个image的boxes的iou/uot排序
+7. 执行generate_qad_to_category得到qad和category的关系
+8. 训练linear probe得到qad和category的对应关系

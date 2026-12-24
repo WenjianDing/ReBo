@@ -1,0 +1,1 @@
+python -m torch.distributed.run --nproc_per_node=2 evaluate.py --cfg-path lavis/projects/blip2/eval/vqadg_instruct_v7w_eval_concat.yaml

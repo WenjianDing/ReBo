@@ -1,0 +1,5 @@
+训练完QAD-Generate模型后用new_vqadg_val_slice来生成QAD
+用vqadg_val在process_vqadg_val下生成v7w_vqa_val
+用val_vqadg_result在select_qa下生成generated_qa_data
+用v7w_vqa_val和v7w_vqa_val+generated_qa_data分别训练VQA模型
+用vqadg_test测试

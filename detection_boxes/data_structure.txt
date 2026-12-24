@@ -1,0 +1,31 @@
+answer_embed_dict: {answer:answer_embedding, answer2:answer_embedding}
+每个答案的文本和文本对应的embedding
+
+category_dict {category_id:category text,}
+每个分类结果的id和对应的分类内容
+
+category_embeded_dict {category_id:category_embedding, category_id:category_embedding}
+每个分类id和对应的embedding
+
+img_id_to_qa_id {"img_id":[qa_id1, qa_id2,...]}
+每个img_id对应的所有qa的id
+
+img_to_boxes {"img_id":{qa_id:[x_min, y_min, x_max, y_max, category_1]}, {qa_id2:[]}}
+每个imgid对应的所有qa_id和对应的信息
+
+qad_to_boxes_v7w {"qa_id":{"x_min":x_min, "x_max":x_max, "y_min", y_min, "y_max":y_max, "category":category_id}
+每个qa_id对应的box信息和分类id
+
+qad_to_category {{"input_qad":qad, "target", target}}
+qad和这个qad对应的框的分类id,用来训练linear prob的
+
+results_top9 {"img_id":{"img_path":path, "scores": score, "labels":labels, "boxes":boxes}}
+从results.json中对每张图片选择概率最大的9个不同分类结果的label(检测框小于9返回所有的)
+
+combination_3 {1:[[0, 0, 0]], 2:[[0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 1, 1]]}
+表示从1-9个候选框(因为每张图片的候选框为1-9个)中选择k（这里k=3）个，所有的选择可能，用来作为候选list
+
+box_rank_3 {"img_id":[p1, p1,...pn]},每个id对应的所有检测框的概率
+
+使用方法：先判断有几个样本n，然后决定使用的box_rank_n，根据img_id得到所有检测框的概率，再从combination中找到每个概率对应的排列组合，combination中需要输入该图片包含所有QAD的个数，
+也就是模型中的label count

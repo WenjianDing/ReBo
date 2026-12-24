@@ -1,0 +1,1 @@
+python -m torch.distributed.run --nproc_per_node=2 train.py --cfg-path lavis/projects/blip2/train/vqadg_instruct_v7w_ft_rec_iou.yaml
